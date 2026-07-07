@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+
+  <%- include('partials/nav') %>
+
+  <main>
+
+    <!-- ════════════════════════════════════════════
+         PAGE HEADER
+    ════════════════════════════════════════════ -->
+    <section class="page-header" aria-label="Sayfa başlığı">
+      <div class="container">
+        <div class="page-header__inner">
+          <p class="section-eyebrow reveal">Hadi Konuşalım</p>
+          <h1 class="page-header__title reveal">Bir Proje Mi Var?</h1>
+          <p class="page-header__sub reveal">
+            <em>Harika mekanlar harika diyaloglarla başlar.</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         CONTACT SPLIT LAYOUT
+    ════════════════════════════════════════════ -->
+    <section class="section contact-section" aria-label="İletişim">
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- ── Left: Contact Info ── -->
+          <div class="contact-info reveal">
+
+            <div class="contact-info-block">
+              <h2 class="contact-info-block__heading">Stüdyo</h2>
+              <address class="contact-address">
+                <p>Teşvikiye Mahallesi<br>Valikonağı Cad. No: 48/3<br>Şişli, İstanbul 34365</p>
+              </address>
+            </div>
+
+            <div class="contact-info-block">
+              <h2 class="contact-info-block__heading">E-posta</h2>
+              <a href="mailto:info@atelier-mimarlık.com" class="contact-info-link">
+                info@atelier-mimarlık.com
+              </a>
+            </div>
+
+            <div class="contact-info-block">
+              <h2 class="contact-info-block__heading">Telefon</h2>
+              <a href="tel:+902123456789" class="contact-info-link">
+                +90 212 345 67 89
+              </a>
+            </div>
+
+            <div class="contact-info-block">
+              <h2 class="contact-info-block__heading">Çalışma Saatleri</h2>
+              <p class="contact-hours">
+                Pazartesi – Cuma<br>
+                <strong>09:00 – 18:00</strong>
+              </p>
+              <p class="contact-hours">
+                Cumartesi<br>
+                <strong>10:00 – 14:00 (randevuyla)</strong>
+              </p>
+            </div>
+
+            <!-- Decorative gradient panel -->
+            <div class="contact-deco"
+                 style="background: linear-gradient(160deg, #2D2417 0%, #6B5240 100%);"
+                 aria-hidden="true">
+              <span class="contact-deco__text">ATELIER</span>
+            </div>
+
+          </div>
+
+          <!-- ── Right: Contact Form ── -->
+          <div class="contact-form-wrap reveal">
+
+            <% if (errors && errors.length > 0) { %>
+            <div class="form-error-banner" role="alert" aria-live="polite">
+              <p class="form-error-banner__heading">&#9888; Lütfen aşağıdaki hataları düzeltin:</p>
+              <ul class="form-error-list">
+                <% errors.forEach(function(err) { %>
+                <li class="form-error-item"><%= err.msg %></li>
+                <% }); %>
+              </ul>
+            </div>
+            <% } %>
+
+            <form
+              action="/iletisim"
+              method="POST"
+              class="contact-form"
+              novalidate
+              aria-label="İletişim formu"
+            >
+
+              <div class="form-row form-row--two">
+                <!-- Ad Soyad -->
+                <div class="form-group">
+                  <label class="form-label" for="adSoyad">
+                    Ad Soyad <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="adSoyad"
+                    name="adSoyad"
+                    class="form-input <%= errors && errors.find(e => e.path === 'adSoyad') ? 'form-input--error' : '' %>"
+                    value="<%= formData.adSoyad || '' %>"
+                    placeholder="Adınız Soyadınız"
+                    required
+                    autocomplete="name"
+                    aria-describedby="<%= errors && errors.find(e => e.path === 'adSoyad') ? 'adSoyad-error' : '' %>"
+                  />
+                  <% const adErr = errors && errors.find(e => e.path === 'adSoyad'); %>
+                  <% if (adErr) { %>
+                  <p class="form-field-error" id="adSoyad-error" role="alert"><%= adErr.msg %></p>
+                  <% } %>
+                </div>
+
+                <!-- E-posta -->
+                <div class="form-group">
+                  <label class="form-label" for="eposta">
+                    E-posta <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="eposta"
+                    name="eposta"
+                    class="form-input <%= errors && errors.find(e => e.path === 'eposta') ? 'form-input--error' : '' %>"
+                    value="<%= formData.eposta || '' %>"
+                    placeholder="ornek@email.com"
+                    required
+                    autocomplete="email"
+                    aria-describedby="<%= errors && errors.find(e => e.path === 'eposta') ? 'eposta-error' : '' %>"
+                  />
+                  <% const epostaErr = errors && errors.find(e => e.path === 'eposta'); %>
+                  <% if (epostaErr) { %>
+                  <p class="form-field-error" id="eposta-error" role="alert"><%= epostaErr.msg %></p>
+                  <% } %>
+                </div>
+              </div>
+
+              <div class="form-row form-row--two">
+                <!-- Telefon -->
+                <div class="form-group">
+                  <label class="form-label" for="telefon">
+                    Telefon <span class="form-optional">(isteğe bağlı)</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="telefon"
+                    name="telefon"
+                    class="form-input <%= errors && errors.find(e => e.path === 'telefon') ? 'form-input--error' : '' %>"
+                    value="<%= formData.telefon || '' %>"
+                    placeholder="+90 5XX XXX XX XX"
+                    autocomplete="tel"
+                    aria-describedby="<%= errors && errors.find(e => e.path === 'telefon') ? 'telefon-error' : '' %>"
+                  />
+                  <% const telErr = errors && errors.find(e => e.path === 'telefon'); %>
+                  <% if (telErr) { %>
+                  <p class="form-field-error" id="telefon-error" role="alert"><%= telErr.msg %></p>
+                  <% } %>
+                </div>
+
+                <!-- Proje Türü -->
+                <div class="form-group">
+                  <label class="form-label" for="projeTuru">
+                    Proje Türü <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="form-select-wrap">
+                    <select
+                      id="projeTuru"
+                      name="projeTuru"
+                      class="form-select <%= errors && errors.find(e => e.path === 'projeTuru') ? 'form-input--error' : '' %>"
+                      required
+                      aria-describedby="<%= errors && errors.find(e => e.path === 'projeTuru') ? 'projeTuru-error' : '' %>"
+                    >
+                      <option value="" <%= !formData.projeTuru ? 'selected' : '' %> disabled>Seçiniz...</option>
+                      <option value="Konut" <%= formData.projeTuru === 'Konut' ? 'selected' : '' %>>Konut Tasarımı</option>
+                      <option value="Kurumsal" <%= formData.projeTuru === 'Kurumsal' ? 'selected' : '' %>>Kurumsal Mekan</option>
+                      <option value="Otel" <%= formData.projeTuru === 'Otel' ? 'selected' : '' %>>Otel</option>
+                      <option value="F&B" <%= formData.projeTuru === 'F&B' ? 'selected' : '' %>>Restoran / Kafe</option>
+                      <option value="Kültürel" <%= formData.projeTuru === 'Kültürel' ? 'selected' : '' %>>Kültürel Mekan</option>
+                      <option value="Diğer" <%= formData.projeTuru === 'Diğer' ? 'selected' : '' %>>Diğer</option>
+                    </select>
+                    <span class="form-select-arrow" aria-hidden="true">&#8964;</span>
+                  </div>
+                  <% const prjErr = errors && errors.find(e => e.path === 'projeTuru'); %>
+                  <% if (prjErr) { %>
+                  <p class="form-field-error" id="projeTuru-error" role="alert"><%= prjErr.msg %></p>
+                  <% } %>
+                </div>
+              </div>
+
+              <!-- Mesaj -->
+              <div class="form-group">
+                <label class="form-label" for="mesaj">
+                  Mesaj <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="mesaj"
+                  name="mesaj"
+                  class="form-textarea <%= errors && errors.find(e => e.path === 'mesaj') ? 'form-input--error' : '' %>"
+                  rows="6"
+                  placeholder="Projeniz hakkında bize anlatın — mekan büyüklüğü, bütçe aralığı, teslim tarihi beklentiniz..."
+                  required
+                  aria-describedby="<%= errors && errors.find(e => e.path === 'mesaj') ? 'mesaj-error' : '' %>"
+                ><%= formData.mesaj || '' %></textarea>
+                <% const mesajErr = errors && errors.find(e => e.path === 'mesaj'); %>
+                <% if (mesajErr) { %>
+                <p class="form-field-error" id="mesaj-error" role="alert"><%= mesajErr.msg %></p>
+                <% } %>
+                <p class="form-hint">En az 20 karakter</p>
+              </div>
+
+              <!-- Submit -->
+              <div class="form-submit">
+                <button type="submit" class="btn btn--primary btn--large btn--full">
+                  Mesaj Gönder &rarr;
+                </button>
+                <p class="form-privacy">
+                  Bilgileriniz yalnızca iletişim amacıyla kullanılır ve üçüncü taraflarla paylaşılmaz.
+                </p>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

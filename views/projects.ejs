@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+
+  <%- include('partials/nav') %>
+
+  <main>
+
+    <!-- ════════════════════════════════════════════
+         PAGE HEADER
+    ════════════════════════════════════════════ -->
+    <section class="page-header" aria-label="Sayfa başlığı">
+      <div class="container">
+        <div class="page-header__inner">
+          <p class="section-eyebrow reveal">Portfolyo</p>
+          <h1 class="page-header__title reveal">Projelerimiz</h1>
+          <p class="page-header__sub reveal">
+            <%= allProjects.length %> tamamlanmış proje &mdash; konuttan kurumsal mekanlara,
+            otellerden kültürel yapılara uzanan geniş bir yelpaze.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         CATEGORY FILTERS
+    ════════════════════════════════════════════ -->
+    <section class="filter-bar" aria-label="Kategori filtreleri">
+      <div class="container">
+        <div class="filter-tabs" role="tablist" aria-label="Proje kategorileri">
+
+          <a href="/projeler"
+             class="filter-tab <%= !activeKategori ? 'filter-tab--active' : '' %>"
+             role="tab"
+             aria-selected="<%= !activeKategori ? 'true' : 'false' %>">
+            Tümü
+            <span class="filter-tab__count"><%= allProjects.length %></span>
+          </a>
+
+          <% categories.forEach(function(cat) { %>
+          <a href="/projeler?kategori=<%= encodeURIComponent(cat) %>"
+             class="filter-tab <%= activeKategori === cat ? 'filter-tab--active' : '' %>"
+             role="tab"
+             aria-selected="<%= activeKategori === cat ? 'true' : 'false' %>">
+            <%= cat %>
+            <span class="filter-tab__count"><%= allProjects.filter(p => p.kategori === cat).length %></span>
+          </a>
+          <% }); %>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         PROJECTS GRID
+    ════════════════════════════════════════════ -->
+    <section class="section projects-section" aria-label="Proje listesi">
+      <div class="container">
+
+        <% if (projects.length === 0) { %>
+        <div class="empty-state reveal">
+          <p class="empty-state__icon" aria-hidden="true">&#9633;</p>
+          <h2 class="empty-state__title">Proje Bulunamadı</h2>
+          <p class="empty-state__sub">Bu kategoride henüz proje eklenmemiş.</p>
+          <a href="/projeler" class="btn btn--ghost">Tüm Projeleri Gör</a>
+        </div>
+        <% } else { %>
+
+        <div class="projects-grid projects-grid--full">
+          <% projects.forEach(function(project, index) { %>
+          <article class="project-card reveal" style="animation-delay: <%= (index % 3) * 80 %>ms;">
+            <a href="/projeler/<%= project.slug %>" class="project-card__link" tabindex="-1" aria-hidden="true">
+              <div class="project-card__visual">
+                <img class="project-card__img" src="<%= project.image %>" alt="<%= project.title %>" loading="lazy">
+                <% if (project.featured) { %>
+                <span class="project-card__badge">Öne Çıkan</span>
+                <% } %>
+                <div class="project-card__overlay">
+                  <span class="project-card__view">Projeyi İncele &rarr;</span>
+                </div>
+              </div>
+            </a>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__cat"><%= project.kategori %></span>
+                <span class="project-card__dot" aria-hidden="true">&middot;</span>
+                <span class="project-card__year"><%= project.year %></span>
+                <span class="project-card__dot" aria-hidden="true">&middot;</span>
+                <span class="project-card__area"><%= project.area %></span>
+              </div>
+              <h2 class="project-card__title">
+                <a href="/projeler/<%= project.slug %>"><%= project.title %></a>
+              </h2>
+              <p class="project-card__location"><%= project.location %></p>
+              <p class="project-card__desc"><%= project.description.substring(0, 100) %>...</p>
+            </div>
+          </article>
+          <% }); %>
+        </div>
+
+        <!-- Results count -->
+        <p class="results-count reveal">
+          <% if (activeKategori) { %>
+            <strong><%= projects.length %></strong> proje &mdash; <%= activeKategori %> kategorisinde
+          <% } else { %>
+            Toplam <strong><%= projects.length %></strong> proje gösteriliyor
+          <% } %>
+        </p>
+
+        <% } %>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         CTA BAND
+    ════════════════════════════════════════════ -->
+    <section class="cta-band cta-band--light" aria-label="İletişime çağrı">
+      <div class="container container--narrow">
+        <div class="cta-band__inner reveal">
+          <h2 class="cta-band__title">Sıradaki Proje Sizin</h2>
+          <p class="cta-band__sub">
+            Portfolyomuzdan ilham aldıysanız, projenizi birlikte hayata geçirelim.
+          </p>
+          <a href="/iletisim" class="btn btn--primary">Projenizi Anlatın &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

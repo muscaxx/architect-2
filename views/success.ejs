@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+
+  <%- include('partials/nav') %>
+
+  <main>
+    <section class="success-section" aria-label="Başarı mesajı">
+      <div class="container container--narrow">
+        <div class="success-inner">
+
+          <!-- Check icon -->
+          <div class="success-icon" aria-hidden="true">
+            <span class="success-icon__check">&#10003;</span>
+          </div>
+
+          <p class="section-eyebrow">Tebrikler</p>
+          <h1 class="success-title">Mesajınız Alındı</h1>
+
+          <p class="success-body">
+            Bize yazdığınız için teşekkür ederiz. Ekibimiz en kısa sürede —
+            genellikle 1–2 iş günü içinde — size geri dönecek.
+          </p>
+          <p class="success-body">
+            Bu süre zarfında <a href="/projeler" class="success-link">projelerimizi</a> inceleyebilir ya da
+            bizi sosyal medyada takip edebilirsiniz.
+          </p>
+
+          <div class="success-actions">
+            <a href="/" class="btn btn--primary">Ana Sayfaya Dön</a>
+            <a href="/projeler" class="btn btn--ghost">Projeleri İncele</a>
+          </div>
+
+          <!-- Decorative gradient band -->
+          <div class="success-deco" aria-hidden="true">
+            <div class="success-deco__bar" style="background: linear-gradient(90deg, #2D2417, #6B5240, #3A5A3A, #2A4A4A);"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

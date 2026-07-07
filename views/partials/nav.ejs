@@ -1,0 +1,59 @@
+<header class="site-header">
+  <nav class="nav-container" role="navigation" aria-label="Ana navigasyon">
+
+    <!-- Logo -->
+    <a href="/" class="nav-logo" aria-label="ATELIER Ana Sayfa">
+      <span class="nav-logo__name">ATELIER</span>
+      <span class="nav-logo__sub">İç Mimarlık</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <ul class="nav-links" role="list">
+      <li>
+        <a href="/"
+           class="nav-link <%= currentPath === '/' ? 'nav-link--active' : '' %>"
+           aria-current="<%= currentPath === '/' ? 'page' : 'false' %>">
+          Ana Sayfa
+        </a>
+      </li>
+      <li>
+        <a href="/projeler"
+           class="nav-link <%= currentPath === '/projeler' ? 'nav-link--active' : '' %>"
+           aria-current="<%= currentPath === '/projeler' ? 'page' : 'false' %>">
+          Projeler
+        </a>
+      </li>
+      <li>
+        <a href="/#studyo"
+           class="nav-link">
+          Stüdyo
+        </a>
+      </li>
+      <li>
+        <a href="/iletisim"
+           class="nav-link <%= currentPath === '/iletisim' ? 'nav-link--active' : '' %>"
+           aria-current="<%= currentPath === '/iletisim' ? 'page' : 'false' %>">
+          İletişim
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile Hamburger -->
+    <button class="nav-hamburger" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="nav-hamburger__line"></span>
+      <span class="nav-hamburger__line"></span>
+      <span class="nav-hamburger__line"></span>
+    </button>
+
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <ul class="mobile-menu__links" role="list">
+      <li><a href="/" class="mobile-menu__link">Ana Sayfa</a></li>
+      <li><a href="/projeler" class="mobile-menu__link">Projeler</a></li>
+      <li><a href="/#studyo" class="mobile-menu__link">Stüdyo</a></li>
+      <li><a href="/iletisim" class="mobile-menu__link">İletişim</a></li>
+    </ul>
+  </div>
+</header>

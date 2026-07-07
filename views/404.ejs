@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+
+  <%- include('partials/nav') %>
+
+  <main>
+    <section class="error-section" aria-label="Sayfa bulunamadı">
+      <div class="container container--narrow">
+        <div class="error-inner">
+
+          <p class="error-code" aria-hidden="true">404</p>
+          <h1 class="error-title">Sayfa Bulunamadı</h1>
+          <p class="error-body">
+            Aradığınız sayfa taşınmış, silinmiş ya da hiç var olmamış olabilir.
+            Yine de güzel mekanlar sizi bekliyor.
+          </p>
+
+          <div class="error-actions">
+            <a href="/" class="btn btn--primary">Ana Sayfaya Dön</a>
+            <a href="/projeler" class="btn btn--ghost">Projeleri İncele</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+
+  <%- include('partials/nav') %>
+
+  <main>
+
+    <!-- ════════════════════════════════════════════
+         HERO SECTION
+    ════════════════════════════════════════════ -->
+    <section class="hero" aria-label="Ana başlık bölümü">
+      <div class="hero-inner">
+
+        <!-- Left: Editorial text -->
+        <div class="hero-text">
+          <p class="hero-eyebrow reveal">İç Mimarlık &amp; Mekan Tasarımı</p>
+          <h1 class="hero-headline reveal">
+            Mekânları<br>
+            <em>Şekillendiriyoruz.</em>
+          </h1>
+          <p class="hero-sub reveal">
+            Yaşam alanlarınızı estetik, işlevsellik ve zamansız bir anlayışla yeniden tanımlıyoruz.
+            Her proje, bir varoluş sorusunun mimari cevabıdır.
+          </p>
+          <div class="hero-actions reveal">
+            <a href="/projeler" class="btn btn--primary">Projeleri İncele</a>
+            <a href="/iletisim" class="btn btn--ghost">Bize Ulaşın</a>
+          </div>
+          <div class="hero-meta reveal">
+            <div class="hero-stat">
+              <span class="hero-stat__number count-up" data-target="12">0</span>
+              <span class="hero-stat__label">Yıllık Uzmanlık</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__number count-up" data-target="85">0</span>
+              <span class="hero-stat__label">Tamamlanan Proje</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__number count-up" data-target="14">0</span>
+              <span class="hero-stat__label">Ödül &amp; Onur</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Gradient art card -->
+        <div class="hero-visual reveal">
+          <div class="hero-card">
+            <div class="hero-card__gradient" style="background: linear-gradient(160deg, #2D2417 0%, #6B5240 45%, #A08060 100%);"></div>
+            <div class="hero-card__label">
+              <span class="hero-card__tag">Opus Residence</span>
+              <span class="hero-card__year">2024</span>
+            </div>
+          </div>
+          <div class="hero-card-accent">
+            <div class="hero-card-accent__inner" style="background: linear-gradient(135deg, #1A2A1A 0%, #3A5A3A 100%);"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="hero-scroll" aria-hidden="true">
+        <span class="hero-scroll__line"></span>
+        <span class="hero-scroll__text">Kaydır</span>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         FEATURED PROJECTS
+    ════════════════════════════════════════════ -->
+    <section class="section featured-projects" aria-label="Seçili projeler">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Portfolyo</p>
+          <h2 class="section-title">Seçili Projeler</h2>
+          <a href="/projeler" class="section-link">Tüm projeleri gör &rarr;</a>
+        </div>
+
+        <div class="projects-grid">
+          <% featured.forEach((project, index) => { %>
+          <article class="project-card reveal" style="animation-delay: <%= index * 100 %>ms;">
+            <a href="/projeler/<%= project.slug %>" class="project-card__link" tabindex="-1" aria-hidden="true">
+              <div class="project-card__visual">
+                <img class="project-card__img" src="<%= project.image %>" alt="<%= project.title %>" loading="lazy">
+                <div class="project-card__overlay">
+                  <span class="project-card__view">Projeyi İncele &rarr;</span>
+                </div>
+              </div>
+            </a>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__cat"><%= project.kategori %></span>
+                <span class="project-card__dot" aria-hidden="true">&middot;</span>
+                <span class="project-card__year"><%= project.year %></span>
+              </div>
+              <h3 class="project-card__title">
+                <a href="/projeler/<%= project.slug %>"><%= project.title %></a>
+              </h3>
+              <p class="project-card__location"><%= project.location %></p>
+            </div>
+          </article>
+          <% }); %>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         PHILOSOPHY QUOTE
+    ════════════════════════════════════════════ -->
+    <section class="section philosophy" aria-label="Felsefemiz">
+      <div class="container container--narrow">
+        <div class="philosophy-inner reveal">
+          <span class="philosophy-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote class="philosophy-quote">
+            Her mekân kendi dilini konuşur.
+          </blockquote>
+          <p class="philosophy-body">
+            Tasarımda sezgi ile verinin buluştuğu o kırılgan anı arıyoruz.
+            Formun işlevi izlediği, ışığın anlatıyı ördüğü, sessizliğin mimari bir karar olduğu yerde çalışıyoruz.
+          </p>
+          <div class="philosophy-sig">
+            <span class="philosophy-sig__name">Atelier Stüdyo</span>
+            <span class="philosophy-sig__dash" aria-hidden="true">—</span>
+            <span class="philosophy-sig__title">Baş Mimar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         ABOUT STRIP
+    ════════════════════════════════════════════ -->
+    <section class="section about-strip" id="studyo" aria-label="Stüdyo hakkında">
+      <div class="container">
+        <div class="about-strip-inner">
+
+          <div class="about-strip__left reveal">
+            <p class="section-eyebrow">Stüdyo</p>
+            <h2 class="about-title">12 Yıllık<br>Uzmanlık</h2>
+          </div>
+
+          <div class="about-strip__right reveal">
+            <p class="about-body">
+              2012'den bu yana ATELIER, Türkiye'nin önde gelen iç mimarlık stüdyolarından biri olarak konut,
+              kurumsal, otel ve kültürel mekan kategorilerinde 85'i aşkın proje tamamladı.
+            </p>
+            <p class="about-body">
+              İstanbul'daki stüdyomuzdan yürüttüğümüz projeler, Anadolu'nun zengin malzeme mirası ile
+              Avrupa tasarım estetiğini bir araya getiriyor; her zaman kullanıcının yaşam biçimini merkeze alıyor.
+            </p>
+            <a href="/iletisim" class="btn btn--outline">Birlikte Çalışalım</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         SERVICES
+    ════════════════════════════════════════════ -->
+    <section class="section services" aria-label="Hizmetlerimiz">
+      <div class="container">
+
+        <div class="section-header section-header--center reveal">
+          <p class="section-eyebrow">Ne Yapıyoruz</p>
+          <h2 class="section-title">Hizmetlerimiz</h2>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">&#9633;</div>
+            <h3 class="service-card__title">Konut Tasarımı</h3>
+            <p class="service-card__body">
+              Apartman dairesinden villaya, şehir rezidansından tatil evine — her konutu sahiplerinin
+              kimliğiyle örtüşen özgün bir yaşam ortamına dönüştürüyoruz.
+            </p>
+            <a href="/projeler?kategori=Konut" class="service-card__link">Projeleri Gör &rarr;</a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">&#9651;</div>
+            <h3 class="service-card__title">Kurumsal Mekanlar</h3>
+            <p class="service-card__body">
+              Ofisler, showroomlar, perakende alanları — çalışanların verimliliğini ve markayı güçlendiren,
+              insan odaklı kurumsal ortamlar tasarlıyoruz.
+            </p>
+            <a href="/projeler?kategori=Kurumsal" class="service-card__link">Projeleri Gör &rarr;</a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">&#9671;</div>
+            <h3 class="service-card__title">Otel &amp; Restoran</h3>
+            <p class="service-card__body">
+              Ziyaretçinin ilk adımından son anına kadar kurguladığımız deneyimsel tasarımlar; misafir
+              memnuniyetini ve marka değerini birlikte yükseltiyor.
+            </p>
+            <a href="/projeler?kategori=Otel" class="service-card__link">Projeleri Gör &rarr;</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         CTA BAND
+    ════════════════════════════════════════════ -->
+    <section class="cta-band" aria-label="İletişime çağrı">
+      <div class="container container--narrow">
+        <div class="cta-band__inner reveal">
+          <p class="section-eyebrow section-eyebrow--light">Bir Sonraki Adım</p>
+          <h2 class="cta-band__title">Projenizi Konuşalım</h2>
+          <p class="cta-band__sub">
+            Büyük veya küçük, her proje bir diyalogla başlar.
+            Hayalinizi bize anlatın, birlikte şekillendirelim.
+          </p>
+          <a href="/iletisim" class="btn btn--primary btn--large">İletişime Geç &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

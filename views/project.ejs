@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+
+  <%- include('partials/nav') %>
+
+  <main>
+
+    <!-- ════════════════════════════════════════════
+         BACK LINK
+    ════════════════════════════════════════════ -->
+    <div class="back-bar">
+      <div class="container">
+        <a href="/projeler" class="back-link">
+          <span aria-hidden="true">&larr;</span> Tüm Projeler
+        </a>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         PROJECT HERO GRADIENT
+    ════════════════════════════════════════════ -->
+    <section class="project-hero" aria-label="Proje görseli">
+      <img class="project-hero__img" src="<%= project.imageHero || project.image %>" alt="<%= project.title %>">
+      <div class="project-hero__overlay">
+        <div class="container">
+          <p class="project-hero__cat"><%= project.kategori %></p>
+          <h1 class="project-hero__title"><%= project.title %></h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         PROJECT META BAR
+    ════════════════════════════════════════════ -->
+    <section class="project-meta-bar" aria-label="Proje bilgileri">
+      <div class="container">
+        <dl class="project-meta-list">
+          <div class="project-meta-item">
+            <dt class="project-meta-item__label">Kategori</dt>
+            <dd class="project-meta-item__value"><%= project.kategori %></dd>
+          </div>
+          <div class="project-meta-item">
+            <dt class="project-meta-item__label">Yıl</dt>
+            <dd class="project-meta-item__value"><%= project.year %></dd>
+          </div>
+          <div class="project-meta-item">
+            <dt class="project-meta-item__label">Konum</dt>
+            <dd class="project-meta-item__value"><%= project.location %></dd>
+          </div>
+          <div class="project-meta-item">
+            <dt class="project-meta-item__label">Alan</dt>
+            <dd class="project-meta-item__value"><%= project.area %></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         PROJECT CONTENT
+    ════════════════════════════════════════════ -->
+    <article class="project-content section">
+      <div class="container project-content__grid">
+
+        <!-- Main Description -->
+        <div class="project-content__main reveal">
+          <p class="project-eyebrow">Proje Hakkında</p>
+          <p class="project-desc"><%= project.description %></p>
+          <div class="project-divider" aria-hidden="true"></div>
+          <p class="project-long-desc"><%= project.longDescription %></p>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="project-content__aside reveal">
+
+          <!-- Tags -->
+          <div class="project-tags-block">
+            <h2 class="project-sidebar-heading">Temalar</h2>
+            <ul class="project-tags" role="list">
+              <% project.tags.forEach(function(tag) { %>
+              <li class="project-tag"><%= tag %></li>
+              <% }); %>
+            </ul>
+          </div>
+
+          <!-- Quick facts -->
+          <div class="project-facts-block">
+            <h2 class="project-sidebar-heading">Proje Detayları</h2>
+            <ul class="project-facts" role="list">
+              <li class="project-fact">
+                <span class="project-fact__label">Alan</span>
+                <span class="project-fact__value"><%= project.area %></span>
+              </li>
+              <li class="project-fact">
+                <span class="project-fact__label">Lokasyon</span>
+                <span class="project-fact__value"><%= project.location %></span>
+              </li>
+              <li class="project-fact">
+                <span class="project-fact__label">Teslim</span>
+                <span class="project-fact__value"><%= project.year %></span>
+              </li>
+              <li class="project-fact">
+                <span class="project-fact__label">Tür</span>
+                <span class="project-fact__value"><%= project.kategori %></span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- CTA -->
+          <div class="project-sidebar-cta">
+            <p class="project-sidebar-cta__text">Benzer bir proje mi hayal ediyorsunuz?</p>
+            <a href="/iletisim" class="btn btn--primary btn--full">Bize Yazın &rarr;</a>
+          </div>
+
+        </aside>
+
+      </div>
+    </article>
+
+    <!-- ════════════════════════════════════════════
+         ADDITIONAL GRADIENT PANELS
+    ════════════════════════════════════════════ -->
+    <section class="project-gallery section" aria-label="Proje detay görselleri">
+      <div class="container">
+        <div class="project-gallery-grid">
+          <div class="project-gallery__panel reveal">
+            <img src="<%= project.image %>?auto=format&fit=crop&w=700&q=80&sat=-20" alt="<%= project.title %> detay 1" loading="lazy">
+          </div>
+          <div class="project-gallery__panel project-gallery__panel--tall reveal">
+            <img src="<%= project.image %>?auto=format&fit=crop&w=700&q=80&flip=h" alt="<%= project.title %> detay 2" loading="lazy">
+          </div>
+          <div class="project-gallery__panel reveal">
+            <img src="<%= project.image %>?auto=format&fit=crop&w=700&q=80&bri=-10" alt="<%= project.title %> detay 3" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         RELATED PROJECTS
+    ════════════════════════════════════════════ -->
+    <% if (related && related.length > 0) { %>
+    <section class="section related-projects" aria-label="Diğer projeler">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Keşfet</p>
+          <h2 class="section-title">Diğer Projeler</h2>
+          <a href="/projeler" class="section-link">Tümünü Gör &rarr;</a>
+        </div>
+
+        <div class="projects-grid">
+          <% related.forEach(function(rel, index) { %>
+          <article class="project-card reveal" style="animation-delay: <%= index * 120 %>ms;">
+            <a href="/projeler/<%= rel.slug %>" class="project-card__link" tabindex="-1" aria-hidden="true">
+              <div class="project-card__visual">
+                <img class="project-card__img" src="<%= rel.image %>" alt="<%= rel.title %>" loading="lazy">
+                <div class="project-card__overlay">
+                  <span class="project-card__view">Projeyi İncele &rarr;</span>
+                </div>
+              </div>
+            </a>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__cat"><%= rel.kategori %></span>
+                <span class="project-card__dot" aria-hidden="true">&middot;</span>
+                <span class="project-card__year"><%= rel.year %></span>
+              </div>
+              <h3 class="project-card__title">
+                <a href="/projeler/<%= rel.slug %>"><%= rel.title %></a>
+              </h3>
+              <p class="project-card__location"><%= rel.location %></p>
+            </div>
+          </article>
+          <% }); %>
+        </div>
+
+      </div>
+    </section>
+    <% } %>
+
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>
